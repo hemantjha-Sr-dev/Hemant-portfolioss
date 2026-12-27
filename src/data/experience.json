@@ -2,7 +2,7 @@
   "eyebrow": "04 — Experience",
   "title": "Where I've worked",
   "items": [
-    { "company": "Appinventiv", "logo": "/images/appinventiv.webp", "summary": "Automotive, healthcare and entertainment apps, from dealership tools to ticket booking.", "title": "Senior Software Engineer, Frontend", "meta": "Noida · Sep 2024 – Jul 2026",
+    { "company": "Appinventiv", "logo": "/images/appinventiv.webp", "summary": "Automotive, healthcare and entertainment apps, from dealership tools to ticket booking.", "title": "Senior Software Engineer, Frontend", "meta": "Noida · Sep 2024 – Present",
       "points": [
         "Sonny’s Quivio (Automotive): Split dealership workflows into React, TypeScript, and Vite micro-frontends with Redux Toolkit/Saga, MSAL auth, Jest/Cypress tests, and AI-assisted PR reviews, lifting sprint velocity by 10%.",
         "Design System & Client Handoffs: Built reusable Material UI components and design tokens from Figma with UI/UX teams, cutting post-release UI bugs by 15% and speeding up QA handoffs.",
