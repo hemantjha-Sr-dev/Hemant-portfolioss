@@ -1,4 +1,5 @@
 import { WhatsAppFab } from '../WhatsAppFab.jsx';
+import { InstagramIcon } from '../InstagramIcon.jsx';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon.jsx';
 import chatbot from '../../data/chatbot.json';
@@ -464,6 +465,12 @@ export function ChatWidget() {
               <a className="chat-whatsapp" href={whatsappHref(last.cta)} target="_blank" rel="noopener noreferrer">
                 <Icon name="message-circle" size={15} />
                 Chat on WhatsApp
+              </a>
+            )}
+            {!typing && last?.cta && (
+              <a className="chat-whatsapp chat-instagram" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+                <InstagramIcon size={15} />
+                Instagram
               </a>
             )}
             {!typing && questions.length > 0 && (

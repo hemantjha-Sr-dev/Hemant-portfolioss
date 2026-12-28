@@ -665,6 +665,7 @@ select.contact-form-field option { background: var(--surface); color: var(--text
 @keyframes chat-dot { 50% { opacity: 0.3; transform: translateY(-3px); } }
 .chat-whatsapp { flex: none; align-self: flex-start; margin-left: 42px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #0f7a4a; color: #fff; font-family: var(--font-h); font-weight: 600; font-size: 0.84rem; text-decoration: none; }
 a.chat-whatsapp:hover { color: #fff; background: #0c653d; }
+.chat-instagram, a.chat-instagram:hover { background: var(--accent); color: var(--accent-contrast); }
 .chat-questions { flex: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding: 8px 0 0 42px; }
 .chat-questions button { min-height: 32px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--text); font-family: var(--font-h); font-weight: 500; font-size: 0.76rem; cursor: pointer; }
 .chat-questions button:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
