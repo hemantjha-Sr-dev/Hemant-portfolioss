@@ -4,6 +4,7 @@ import { LOCATION } from '../../../shared/constants.js';
 import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
 import { LinkedInIcon } from '../LinkedInIcon.jsx';
+import { InstagramIcon } from '../InstagramIcon.jsx';
 import { ContactForm } from '../ContactForm.jsx';
 import { MAP_URL } from '../MapView.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
@@ -14,6 +15,7 @@ const LINKS = [
   { label: 'Call', value: site.phone, href: site.phoneHref, icon: <Icon name="phone" size={15} /> },
   { label: 'Email', value: site.email, href: site.emailHref, icon: <Icon name="mail" size={15} /> },
   { label: 'LinkedIn', value: 'Connect with me', href: site.linkedinUrl, icon: <LinkedInIcon size={15} /> },
+  { label: 'Instagram', value: 'Visit', href: site.instagramUrl, icon: <InstagramIcon size={15} /> },
   { label: 'GitHub', value: 'See my code', href: site.githubUrl, icon: <Icon name="git-branch" size={15} /> },
   { label: 'Location', value: LOCATION, href: MAP_URL, icon: <Icon name="map-pin" size={15} /> },
 ];

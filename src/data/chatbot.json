@@ -397,12 +397,15 @@
         "number",
         "whatsapp",
         "linkedin",
+        "instagram",
+        "insta",
         "reach",
         "call"
       ],
       "answer": "Contact Hemant:",
       "points": [
-        "WhatsApp or call: +91-8700858191"
+        "WhatsApp or call: +91-8700858191",
+        "Instagram: @hemantjha_sr_dev_"
       ],
       "lead": true
     },

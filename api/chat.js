@@ -13,7 +13,7 @@ const LIMIT = 8; // requests per minute per visitor
 
 // Only the fields the model needs; icons, images and UI text are left out.
 const facts = {
-  person: { name: site.name, title: site.title, location: LOCATION, email: site.email, phoneAndWhatsApp: site.phone, linkedin: site.linkedinUrl, github: site.githubUrl },
+  person: { name: site.name, title: site.title, location: LOCATION, email: site.email, phoneAndWhatsApp: site.phone, linkedin: site.linkedinUrl, github: site.githubUrl, instagram: site.instagramUrl },
   totalExperience: '7 years in production',
   // What Hemant offers to clients. The demo products below are examples, not the service list.
   serviceCategories: [
