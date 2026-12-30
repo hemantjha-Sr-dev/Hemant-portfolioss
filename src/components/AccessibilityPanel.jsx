@@ -8,7 +8,7 @@ const FONT_SCALES = [
 
 /**
  * @param {{
- *   onClose: () => void, isDark: boolean, onToggleTheme: () => void,
+ *   onClose: () => void,
  *   contrast: boolean, onToggleContrast: () => void,
  *   motionOff: boolean, onToggleMotion: () => void,
  *   fontScale: string, onSetFontScale: (key: string) => void,
@@ -19,8 +19,6 @@ const FONT_SCALES = [
 export function AccessibilityPanel({
   closing,
   onClose,
-  isDark,
-  onToggleTheme,
   contrast,
   onToggleContrast,
   motionOff,
@@ -80,13 +78,6 @@ export function AccessibilityPanel({
           <span>
             <strong>Reduce motion</strong>
             <span>Removes reveal and transition animation. Your system setting is respected automatically.</span>
-          </span>
-        </label>
-        <label className="a11y-toggle">
-          <input type="checkbox" aria-label="Dark theme" checked={isDark} onChange={onToggleTheme} />
-          <span>
-            <strong>Dark theme</strong>
-            <span>Turn off for the light ground.</span>
           </span>
         </label>
       </div>

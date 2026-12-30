@@ -37,9 +37,12 @@ export function IntroVideo() {
     <>
       <button type="button" className="intro-play" aria-haspopup="dialog" onClick={open}>
         <span aria-hidden="true">
-          <Icon name="play" size={12} />
+          <Icon name="play" size={14} />
         </span>
-        Watch intro
+        <span className="intro-play-text">
+          <strong>Watch intro</strong>
+          <small>1 min 18 sec</small>
+        </span>
       </button>
       <dialog ref={dialog} className="intro-dialog" aria-label="Intro video" onClose={onClose}>
         <button type="button" className="intro-close" onClick={close} aria-label="Close video">

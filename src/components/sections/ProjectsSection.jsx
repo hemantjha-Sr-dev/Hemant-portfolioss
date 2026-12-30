@@ -6,10 +6,12 @@ import { ProjectCard } from '../ProjectCard.jsx';
 import { CaseStudyModal } from '../CaseStudyModal.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
 import { Presence } from '../Presence.jsx';
+import { useSideScroll } from '../../hooks/useSideScroll.js';
 
 export function ProjectsSection({ reducedMotion }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion });
   const [openId, setOpenId] = useState(null);
+  const sideRef = useSideScroll(reducedMotion);
   const openProject = useCallback((id) => {
     history.pushState(null, '', `/projects/${id}`);
     setOpenId(id);
@@ -34,7 +36,9 @@ export function ProjectsSection({ reducedMotion }) {
 
   return (
     <section id="projects" ref={ref} aria-labelledby="proj-h" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>
-      <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'var(--space-section) 20px' }}>
+      <div ref={sideRef} className="ps-track">
+      <div className="ps-sticky">
+      <div className="ps-stage" style={{ maxWidth: 1180, margin: '0 auto', padding: 'var(--space-section) 20px' }}>
         <SectionHeader eyebrow={projects.eyebrow} title={projects.title} id="proj-h" subtitle={projects.intro} style={{ marginBottom: 24 }} />
         <ul className="swipe-row projects-grid" style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))' }}>
           {projects.items.map((p) => (
@@ -42,6 +46,9 @@ export function ProjectsSection({ reducedMotion }) {
           ))}
         </ul>
         <SwipeHint />
+        <span aria-hidden="true" className="ps-bar" />
+      </div>
+      </div>
       </div>
       <Presence show={Boolean(current)}>{current && <CaseStudyModal project={current} onClose={closeProject} />}</Presence>
     </section>

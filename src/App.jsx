@@ -13,9 +13,10 @@ import { Footer } from './components/Footer.jsx';
 import { ProjectPage } from './components/ProjectPage.jsx';
 import { ServicesSection } from './components/sections/ServicesSection.jsx';
 import { ChatWidget } from './components/chat/ChatWidget.jsx';
-import { useTheme } from './hooks/useTheme.js';
 import { useAccessibilityPreferences } from './hooks/useAccessibilityPreferences.js';
 import { useReducedMotion } from './hooks/useReducedMotion.js';
+import { useReveal } from './hooks/useReveal.js';
+import './styles/sections.css';
 import { useScrollSpy } from './hooks/useScrollSpy.js';
 import nav from './data/nav.json';
 import { Presence } from './components/Presence.jsx';
@@ -38,9 +39,9 @@ function getInitialProjectRouteId() {
 const isServicesPage = typeof window !== 'undefined' && /^\/services\/?$/.test(window.location.pathname);
 
 export default function App() {
-  const { isDark, toggleTheme } = useTheme();
   const a11y = useAccessibilityPreferences();
   const reducedMotion = useReducedMotion(a11y.motionOff);
+  useReveal(reducedMotion);
   const { active, setActive, showBackToTop, suppress } = useScrollSpy(SECTION_IDS, NAV_IDS);
   const footerRef = useRef(null);
   const [footerInView, setFooterInView] = useState(false);
@@ -125,8 +126,6 @@ export default function App() {
       <Presence show={a11y.panelOpen}>
         <AccessibilityPanel
           onClose={a11y.closePanel}
-          isDark={isDark}
-          onToggleTheme={toggleTheme}
           contrast={a11y.contrast}
           onToggleContrast={a11y.toggleContrast}
           motionOff={a11y.motionOff}
@@ -154,8 +153,6 @@ export default function App() {
         <Header
           active={isServicesPage ? 'services' : 'projects'}
           onNavigate={handleNavigate}
-          isDark={isDark}
-          onToggleTheme={toggleTheme}
           onOpenA11yPanel={a11y.panelOpen ? a11y.closePanel : a11y.openPanel}
           panelOpen={a11y.panelOpen}
         />
@@ -184,8 +181,6 @@ export default function App() {
       <Header
         active={active}
         onNavigate={handleNavigate}
-        isDark={isDark}
-        onToggleTheme={toggleTheme}
         onOpenA11yPanel={a11y.panelOpen ? a11y.closePanel : a11y.openPanel}
         panelOpen={a11y.panelOpen}
       />

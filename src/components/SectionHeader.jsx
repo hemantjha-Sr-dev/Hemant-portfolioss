@@ -12,7 +12,7 @@ function SectionHeaderBase({ eyebrow, title, id, subtitle, style, level: Heading
           fontSize: '0.76rem',
           letterSpacing: '0.08em',
           textTransform: 'uppercase',
-          color: 'var(--accent-text, var(--accent))',
+          color: 'var(--pop)',
           fontFamily: 'var(--font-h)',
           fontWeight: 600,
         }}
@@ -25,7 +25,7 @@ function SectionHeaderBase({ eyebrow, title, id, subtitle, style, level: Heading
         style={{
           margin: 0,
           fontWeight: 600,
-          fontSize: 'clamp(2rem, 4.2vw, 3rem)',
+          fontSize: 'clamp(2.2rem, 5vw, 3.8rem)',
           letterSpacing: '-0.03em',
           lineHeight: 1.15,
         }}

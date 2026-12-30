@@ -3,6 +3,7 @@ import nav from '../data/nav.json';
 import { Icon } from './Icon.jsx';
 import { Logo } from './Logo.jsx';
 import { LinkedInIcon } from './LinkedInIcon.jsx';
+import { InstagramIcon } from './InstagramIcon.jsx';
 import { GitHubIcon } from './GitHubIcon.jsx';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver.js';
 
@@ -34,35 +35,34 @@ export function Footer({ reducedMotion } = {}) {
         </div>
 
         <div className="site-footer-main">
-          <a href={hrefFor('#home')} className="site-footer-brand logo-scale-hover">
-            <Logo size={40} />
-            <span>
-              <strong>
-                {site.logoInitials}
-                <em>{site.logoTag}</em>
-              </strong>
-            </span>
+          <a href={hrefFor('#home')} className="site-footer-brand">
+            <Logo />
           </a>
 
           <ul className="site-footer-socials">
             <li>
               <a href={site.emailHref} aria-label="Email" title="Email">
-                <Icon name="mail" size={17} />
+                <Icon name="mail" size={18} />
               </a>
             </li>
             <li>
               <a href={site.phoneHref} aria-label="Phone" title="Phone">
-                <Icon name="phone" size={17} />
+                <Icon name="phone" size={18} />
               </a>
             </li>
             <li>
               <a href={site.linkedinUrl} rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-                <LinkedInIcon size={17} />
+                <LinkedInIcon size={18} />
+              </a>
+            </li>
+            <li>
+              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                <InstagramIcon size={19} />
               </a>
             </li>
             <li>
               <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-                <GitHubIcon size={17} />
+                <GitHubIcon size={19} />
               </a>
             </li>
           </ul>

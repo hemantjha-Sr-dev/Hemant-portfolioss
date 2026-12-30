@@ -1,20 +1,19 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import nav from '../data/nav.json';
-import site from '../data/site.json';
 import { Icon } from './Icon.jsx';
 import { Logo } from './Logo.jsx';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { useModal } from '../hooks/useModal.js';
 import { NAV_SUPPRESS_MS } from '../constants/config.js';
+import '../styles/header.css';
 
 /**
  * @param {{
  *   active: string, onNavigate: (id: string, suppressMs: number) => void,
- *   isDark: boolean, onToggleTheme: () => void,
  *   onOpenA11yPanel: () => void, panelOpen: boolean,
  * }} props
  */
-export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPanel, panelOpen }) {
+export function Header({ active, onNavigate, onOpenA11yPanel, panelOpen }) {
   // On a standalone page (e.g. /projects/:id -- see ProjectPage.jsx), nav
   // links point to "/#about" etc, a real cross-page navigation back to the
   // homepage's scroll position, instead of "#about", which on any page
@@ -27,6 +26,22 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
   const onServicesPage = typeof window !== 'undefined' && /^\/services\/?$/.test(window.location.pathname);
   const hrefFor = (href) => (!onStandalonePage || (onServicesPage && href === '#services') ? href : `/${href}`);
   const mobileNavRef = useModal(menuOpen);
+
+  // The dark pill behind the current link slides to it (--x and --w, header.css).
+  const listRef = useRef(null);
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const place = () => {
+      const link = list.querySelector('[aria-current="true"]');
+      list.style.setProperty('--x', `${link?.offsetLeft ?? 0}px`);
+      list.style.setProperty('--w', `${link?.offsetWidth ?? 0}px`);
+    };
+    place();
+    // Again when fonts load or the window changes the link widths.
+    const observer = new ResizeObserver(place);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [active]);
   const handleNavClick = (e, href) => {
     if (onStandalonePage) {
       setMenuOpen(false);
@@ -57,28 +72,14 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
         <a
           href={onStandalonePage ? '/#home' : '#home'}
           onClick={(e) => handleNavClick(e, '#home')}
-          className="logo-scale-hover"
+          className="header-logo"
           style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'var(--text)', marginRight: 'auto', lineHeight: 1.3 }}
         >
-          <Logo size={36} />
-          <span className="header-brand">
-            <span className="header-name" style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1.12rem', letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
-              {site.logoInitials}
-              <span style={{ color: 'var(--accent-text, var(--accent))' }}>{site.logoTag}</span>
-            </span>
-            <span className="header-role">
-              A Senior Dev
-              <span aria-hidden="true" className="header-role-dot" />
-              <span className="header-place">
-                <Icon name="map-pin" size={10} />
-                Delhi <span aria-hidden="true">→</span> You
-              </span>
-            </span>
-          </span>
+          <Logo />
         </a>
 
         <nav className="desk-only" aria-label="Primary" style={{ marginRight: 'auto' }}>
-          <ul className="nav-list">
+          <ul ref={listRef} className="nav-list">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
@@ -103,23 +104,14 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
           <div className="header-tools">
           <button
             type="button"
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            onClick={onToggleTheme}
-            className="icon-btn theme-btn"
-          >
-            <Icon name={isDark ? 'sun' : 'moon'} size={20} />
-          </button>
-          <button
-            type="button"
             aria-expanded={panelOpen}
             aria-controls="a11y-panel"
-            aria-label="Text size and display settings"
-            title="Text size and display settings"
+            aria-label="Accessibility settings"
+            title="Accessibility settings"
             onClick={onOpenA11yPanel}
             className="icon-btn"
           >
-            <Icon name="a-large-small" size={18} />
+            <Icon name="accessibility" size={20} />
           </button>
           </div>
           <button
@@ -173,8 +165,8 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
               onOpenA11yPanel();
             }}
           >
-            <Icon name="a-large-small" size={18} />
-            Text size and display
+            <Icon name="accessibility" size={20} />
+            Accessibility
           </button>
         </div>
       </nav>

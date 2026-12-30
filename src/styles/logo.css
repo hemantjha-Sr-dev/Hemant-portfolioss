@@ -1,0 +1,21 @@
+/* Name wordmark (Logo.jsx). */
+.wordmark { display: inline-block; font-family: var(--font-h); font-weight: 500; font-size: 1.5rem; line-height: 1; letter-spacing: -0.055em; white-space: nowrap; color: var(--text); }
+.wordmark b { font-weight: 700; }
+.wordmark i { font-style: normal; font-weight: 700; color: var(--pop); }
+.site-footer-brand .wordmark { display: inline-block; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+/* The underline draws itself under the name on hover or focus. */
+.wordmark { padding-bottom: 4px; background: linear-gradient(var(--pop), var(--pop)) left bottom / 0 2px no-repeat; transition: background-size 0.35s ease; }
+a:hover > .wordmark, a:focus-visible > .wordmark { background-size: 100% 2px; }
+:root[data-motion="off"] .wordmark { transition: none; }
+@media (prefers-reduced-motion: reduce) { .wordmark { transition: none; } }
+@media (max-width: 640px) { .site-header .wordmark { font-size: 1.3rem; } }
+.header-logo { min-height: 44px; }
+
+/* Each footer circle is filled with its brand colour, with a white mark. */
+.site-footer .site-footer-socials a { border: 0; color: #fff; }
+.site-footer .site-footer-socials a:hover { color: #fff; filter: brightness(1.12); }
+.site-footer .site-footer-socials a[aria-label='Email'] { background: #ea4335; }
+.site-footer .site-footer-socials a[aria-label='Phone'] { background: #1a73e8; }
+.site-footer .site-footer-socials a[aria-label='LinkedIn'] { background: #0a66c2; }
+.site-footer .site-footer-socials a[aria-label='Instagram'] { background: radial-gradient(circle at 30% 105%, #fdd35c 0%, #fd8d32 25%, #e1306c 50%, #a033b9 72%, #4f5bd5 100%); }
+.site-footer .site-footer-socials a[aria-label='GitHub'] { background: #181717; }
