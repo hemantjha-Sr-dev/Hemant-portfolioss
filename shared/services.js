@@ -85,6 +85,21 @@ export const SERVICES = [
     startingFrom: '',
   },
   {
+    id: 'slotly',
+    inactive: true, // no live link yet: stamped, greyed and does not open
+    image: '/projects/slotly-details.webp',
+    cardImage: '/projects/slotly-details.webp',
+    cardImageAlt: 'Slotly salon inbox on a laptop and the chat simulator on a phone',
+    icon: 'bot',
+    category: 'SaaS · Salon',
+    badge: 'Not live yet', // what the chat assistant is told
+    tech: ['Next.js', 'PostgreSQL', 'Prisma'],
+    title: 'Slotly: AI Salon Receptionist',
+    description: 'AI booking receptionist for salons in India: inbox, staff calendar, setup and chat simulator.',
+    deliverables: ['Inbox', 'Staff calendar', 'Setup', 'Chat simulator'],
+    startingFrom: '',
+  },
+  {
     id: 'chatbot',
     visible: false, // not shown as a card until the demo is ready
     image: '/images/services/chatbot.webp',

@@ -1419,3 +1419,12 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
   .intro-dialog video { aspect-ratio: 9 / 16; }
 }
 :root[data-motion="off"] .intro-play { transition: none; }
+
+/* A product with no live link: grey stamp, faded card, nothing to click. */
+.service-stamp.is-off { border-color: #55555b; outline-color: #55555b; color: #3f3f45; }
+.service-card.is-inactive > :not(.service-stamp) { opacity: 0.55; }
+.service-card.is-inactive .service-thumb { filter: grayscale(1); }
+.service-card.is-inactive:hover { transform: none; }
+/* Four products: one row on wide screens, two by two on medium ones, never a lone card. */
+@media (min-width: 700px) { #services .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { #services .services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
