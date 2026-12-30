@@ -1,30 +1,11 @@
 import { useState } from 'react';
-import { SERVICES, PROCESS_STEPS, FAQS } from '../../../shared/services.js';
+import { PROCESS_STEPS, FAQS } from '../../../shared/services.js';
 import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
+import { ProductShowcase } from '../ProductShowcase.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
 
-function ServiceImage({ s }) {
-  return (
-    <span className="service-thumb">
-    <img
-      className="service-image"
-      src={s.cardImage ?? s.image}
-      alt={s.cardImageAlt ?? ''}
-      width="720"
-      height="480"
-      loading="lazy"
-      decoding="async"
-      onError={(e) => {
-        // The project screenshot is missing: use the standard card image.
-        if (s.cardImage && !e.currentTarget.src.endsWith(s.image)) e.currentTarget.src = s.image;
-      }}
-    />
-    </span>
-  );
-}
-
-/** Services cards, process strip and FAQ. Used on the home page and /services.
+/** Products, process strip and FAQ. Used on the home page and /services.
  * @param {{ reducedMotion?: boolean, isPage?: boolean }} props */
 export function ServicesSection({ reducedMotion, isPage = false }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.01 });
@@ -50,43 +31,7 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           style={{ marginBottom: 32 }}
         />
 
-        {!isPage && (<>
-        <ul className="services-grid swipe-row">
-          {SERVICES.filter((s) => s.visible !== false).map((s) => (
-            <li key={s.id} className={`feature-card service-card${s.inactive ? ' is-inactive' : ''}`}>
-              {s.demo && <span className="service-stamp">Active</span>}
-              {s.inactive && <span className="service-stamp is-off">Inactive</span>}
-              {s.image ? (
-                <ServiceImage s={s} />
-              ) : (
-                <span className="icon-chip">
-                  <Icon name={s.icon} size={16} />
-                </span>
-              )}
-              {s.category ? <span className="service-category">{s.category}</span> : s.badge && <span className="service-badge">{s.badge}</span>}
-              <Heading>
-                {s.demo ? (
-                  // The link's ::after covers the card, so a click anywhere opens the app.
-                  <a href={s.demo.url} target="_blank" rel="noopener noreferrer" className="service-link">
-                    {s.title}
-                    <span className="sr-only"> (opens the live app in a new tab)</span>
-                  </a>
-                ) : (
-                  s.title
-                )}
-              </Heading>
-              <p className="service-desc">{s.description}</p>
-              {s.tech && (
-                <p className="service-stack">
-                  <span className="sr-only">Built with </span>
-                  {s.tech.join(' · ')}
-                  {s.demo && <Icon name="arrow-up-right" size={18} />}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-        </>)}
+        {!isPage && <ProductShowcase />}
 
         {!isPage && (
           <p className="services-more">

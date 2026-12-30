@@ -10,7 +10,6 @@ import {
   ArrowUpRight,
   ExternalLink,
   Atom,
-  ALargeSmall,
   Bot,
   Smartphone,
   Braces,
@@ -55,7 +54,6 @@ import {
   MapPin,
   Menu,
   MessageCircle,
-  Moon,
   MousePointerClick,
   MoveDiagonal,
   MoveVertical,
@@ -104,7 +102,6 @@ import {
  */
 const REGISTRY = {
   accessibility: Accessibility,
-  'a-large-small': ALargeSmall,
   activity: Activity,
   'align-left': AlignLeft,
   anchor: Anchor,
@@ -152,7 +149,6 @@ const REGISTRY = {
   'map-pin': MapPin,
   menu: Menu,
   'message-circle': MessageCircle,
-  moon: Moon,
   'mouse-pointer-click': MousePointerClick,
   'move-diagonal': MoveDiagonal,
   'move-vertical': MoveVertical,

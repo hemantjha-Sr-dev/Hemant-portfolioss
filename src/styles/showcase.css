@@ -1,0 +1,38 @@
+/* Products on the home page (ProductShowcase.jsx). Phones show each screenshot
+   with its text; from 900px one sticky picture changes as you scroll. */
+.pv-list { display: grid; gap: 64px; }
+.pv-item { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.pv-item > .pv-shot { width: 100%; margin-bottom: 6px; }
+.pv-shot { position: relative; display: block; aspect-ratio: 1400 / 833; border: 1px solid var(--border-strong); border-radius: 20px; background: var(--surface2); }
+.pv-shot img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.pv-shot.is-inactive img { filter: grayscale(1); opacity: 0.55; }
+.pv-category { display: flex; align-items: center; gap: 12px; font-family: var(--font-h); font-weight: 700; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.pv-category span { color: var(--pop); font-size: 1rem; }
+.pv-item h3 { font-family: var(--font-h); font-weight: 600; font-size: clamp(1.7rem, 3.2vw, 2.7rem); line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+.pv-desc { max-width: 46ch; font-size: 1.05rem; line-height: 1.65; color: var(--muted); }
+.pv-tech { display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-tech li { padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.pv-link { min-height: 48px; margin-top: 8px; padding-inline: 24px; border-radius: 10px; }
+.pv-stage { display: none; }
+
+@media (min-width: 900px) {
+  .pv { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 56px; }
+  .pv-list { gap: 0; }
+  .pv-item { justify-content: center; min-height: 78vh; opacity: 0.28; transform: translateY(24px); transition: opacity 0.45s ease, transform 0.45s ease; }
+  .pv-item.is-current, .pv-item:focus-within { opacity: 1; transform: none; }
+  .pv-item > .pv-shot { display: none; }
+  .pv-stage { display: block; }
+  .pv-frame { position: sticky; top: calc(50vh - 220px); height: 440px; }
+  .pv-frame::before { content: ''; position: absolute; inset: -34px -20px; border-radius: 36px; background: var(--sand); }
+  .pv-slide { position: absolute; inset: 0; display: flex; align-items: center; opacity: 0; transform: translateY(40px) scale(0.94); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; }
+  .pv-slide.is-current { opacity: 1; transform: none; }
+  .pv-slide .pv-shot { width: 100%; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55); }
+  .pv-count { position: absolute; right: 0; bottom: -20px; font-family: var(--font-h); font-weight: 700; font-size: 0.8rem; color: var(--muted); }
+}
+
+@media (prefers-reduced-motion: reduce) { .pv-item, .pv-slide { transform: none; transition: none; } }
+:root[data-motion="off"] :is(.pv-item, .pv-slide) { transform: none; transition: none; }
+
+/* Breathing room before the "How it works" button. */
+.pv + .services-more { margin-top: 72px; }
+@media (min-width: 900px) { .pv + .services-more { margin-top: 112px; } }

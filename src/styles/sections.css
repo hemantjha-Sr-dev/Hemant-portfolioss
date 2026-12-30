@@ -1,0 +1,78 @@
+/* The home sections below Products, in the same style as the hero. */
+
+/* Slide-in (useReveal.js). It replaces the older one-off entrance animations. */
+[data-rv] { animation: none !important; transition: opacity 0.7s ease var(--d, 0s), translate 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s), border-color 0.25s ease, box-shadow 0.25s ease !important; }
+[data-rv='up'] { opacity: 0; translate: 0 60px; }
+[data-rv='left'] { opacity: 0; translate: -70px 30px; }
+[data-rv='right'] { opacity: 0; translate: 70px 30px; }
+[data-rv='in'] { opacity: 1; }
+
+#skills, #education { background: var(--surface); }
+#education .timeline li { background: var(--bg) !important; }
+
+/* Projects: large cards in one row that moves sideways as you scroll
+   (useSideScroll.js). Below 900px the normal grid and swipe row remain. */
+#projects .project-card { padding: 30px; gap: 16px; }
+#projects .project-card-logo { width: 96px; height: 66px; }
+#projects .project-card-head h3 { font-size: 1.4rem; }
+#projects .project-card-summary { font-size: 1.05rem; line-height: 1.6; }
+#projects .project-card-stat { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+#projects .project-card-stat strong { font-size: clamp(2.6rem, 4.4vw, 3.6rem); }
+#projects .project-card-link { margin-top: 0; }
+.ps-bar { display: none; }
+.ps-track.is-side { --p: 0; }
+.is-side .ps-sticky { position: sticky; top: 0; height: 100vh; overflow: clip; display: flex; flex-direction: column; justify-content: center; padding-top: 70px; }
+.is-side .ps-stage { width: 100%; padding-block: 0 !important; }
+#projects .is-side .projects-grid { display: flex !important; gap: 24px !important; will-change: transform; }
+#projects .is-side .project-card { flex: 0 0 440px; min-height: 360px; animation: none; }
+.is-side .ps-bar { display: block; height: 3px; margin-top: 32px; border-radius: 3px; background: linear-gradient(var(--text), var(--text)) left / calc(var(--p) * 100%) 100% no-repeat, var(--border-strong); }
+
+/* Skills: an uneven two-column grid of large numbered tiles. */
+#skills .stack { counter-reset: layer; gap: 20px; }
+#skills .stack-layer { counter-increment: layer; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: 24px 18px; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--border); border-radius: 28px; background: var(--bg); overflow: hidden; }
+#skills .stack-layer:nth-child(1), #skills .stack-layer:nth-child(4) { background: var(--sand); }
+#skills .stack-layer::before { content: '0' counter(layer); display: block !important; position: absolute; left: auto; right: 24px; top: 20px; width: auto; height: auto; border-radius: 0; background: none; animation: none; font-family: var(--font-h); font-weight: 700; font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1; letter-spacing: -0.04em; color: color-mix(in srgb, var(--text) 16%, transparent); pointer-events: none; }
+#skills .stack-layer::after { display: none !important; }
+#skills .stack-layer:hover { border-color: var(--text); box-shadow: var(--shadow-md); }
+#skills .stack-icon { width: 60px; height: 60px; border-radius: 18px; }
+#skills .stack-head h3 { font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+#skills .stack-head { padding-right: 56px; }
+#skills .stack-head p { margin-top: 6px; }
+#skills .stack-tools { grid-column: 1 / -1; }
+#skills .pill { padding: 10px 16px; background: var(--surface); border-color: var(--border); border-radius: 12px; font-size: 0.86rem; }
+@media (min-width: 900px) {
+  #skills .stack { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #skills .stack-layer:nth-child(1), #skills .stack-layer:nth-child(4) { grid-column: span 7; }
+  #skills .stack-layer:nth-child(2), #skills .stack-layer:nth-child(3) { grid-column: span 5; }
+}
+
+/* Experience: each job is its own card. */
+#experience .jobs { display: grid; gap: 18px; border: 0; background: none; overflow: visible; }
+#experience .jobs > li { border: 1px solid var(--border); border-radius: 24px; background: var(--surface); overflow: hidden; }
+#experience .jobs > li.is-open { border-color: var(--accent); }
+#experience .job-summary-row { padding-block: 26px; }
+#experience .job-head strong { font-size: 1.35rem; }
+
+/* Education: three cards. */
+#education .timeline li { padding: 28px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); }
+#education .timeline li::before { display: none; }
+#education .timeline-dot { position: static; width: 56px; height: 56px; margin-bottom: 18px; }
+
+/* Contact. */
+#contact .contact-card { border-radius: 28px; }
+#contact .contact-card-info, #contact .contact-card-form { padding: clamp(28px, 5vw, 56px); }
+#contact .contact-card-info { background: var(--sand); color: var(--text); }
+#contact .contact-card-icon { background: var(--surface); width: 40px; height: 40px; }
+#contact .contact-card-blob { background: color-mix(in srgb, var(--surface) 45%, transparent); }
+
+:root[data-motion="off"] [data-rv] { opacity: 1; translate: none; }
+
+/* ---- Light theme finish: soft depth and a light footer ---- */
+:root[data-theme="light"] :is(#projects .project-card, #experience .jobs > li, #contact .contact-card) { box-shadow: 0 1px 2px rgba(45,36,16,0.04), 0 18px 40px -28px rgba(45,36,16,0.35); }
+:root[data-theme="light"] .site-footer-inner { --text: #15140f; --muted: #66625a; --border: rgba(45,36,16,0.11); --border-strong: rgba(45,36,16,0.2); --accent: #15140f; --accent-hover: #2f2d26; --accent-contrast: #ffffff; --accent-text: #15140f; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+:root[data-theme="light"] .site-footer-cta { background: var(--sand); color: var(--text); }
+:root[data-theme="light"] .site-footer-brand em { color: var(--pop); }
+:root[data-theme="light"] .site-footer-top-btn, :root[data-theme="light"] .site-footer-top-btn:hover { background: var(--bg); }
+
+/* Cards waiting to slide in from the side must not widen the page. */
+#main { overflow-x: clip; }

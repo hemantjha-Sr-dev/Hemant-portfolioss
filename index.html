@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-theme="light" lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,23 +41,9 @@
     <link rel="shortcut icon" href="/favicon.ico?v=5" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#0a0a0d" />
+    <meta name="theme-color" content="#f6f4ef" />
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Person","name":"Hemant Jha","jobTitle":"Senior Full-Stack Developer","image":"__SITE_URL__/og-image.png","email":"mailto:hemantjha8191@gmail.com","telephone":"+91-8700858191","address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"url":"__SITE_URL__/","sameAs":["https://www.linkedin.com/in/hemant-jha-senior-frontend-developer","https://github.com/hemantjha-Sr-dev"],"knowsAbout":["React.js","Next.js","TypeScript","Web Accessibility","WCAG 2.1 AA","Core Web Vitals","Web Security","Full Stack Development","Jest","React Testing Library"],"alumniOf":{"@type":"CollegeOrUniversity","name":"APJ Abdul Kalam Technical University"}}
-    </script>
-    <!-- Picks the theme before first paint: phones start light, larger screens
-         dark, unless the visitor has used the theme button. -->
-    <script>
-      (function () {
-        var theme;
-        try {
-          var saved = JSON.parse(localStorage.getItem('hkj-prefs') || 'null') || {};
-          // Older visits stored "theme" on every load; only "light" there was ever a real choice.
-          theme = saved.themeChoice || (saved.theme === 'light' ? 'light' : '');
-        } catch (e) {}
-        if (!theme) theme = window.matchMedia('(max-width: 640px)').matches ? 'light' : 'dark';
-        document.documentElement.dataset.theme = theme;
-      })();
     </script>
   </head>
   <body>

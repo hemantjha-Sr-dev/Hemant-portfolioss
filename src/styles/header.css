@@ -1,0 +1,17 @@
+/* Desktop header: a floating glass capsule with a sliding marker in the nav. */
+@media (min-width: 980px) {
+  .site-header { background: none !important; backdrop-filter: none !important; pointer-events: none; }
+  .header-bar { max-width: 1232px !important; margin-top: 10px !important; padding: 8px 10px 8px 16px !important; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.4); pointer-events: auto; }
+  .site-header .nav-list { position: relative; isolation: isolate; gap: 2px; background: none; border: 0; }
+  .site-header .nav-list::before { content: ''; position: absolute; z-index: -1; left: 0; top: 50%; width: var(--w, 0); height: 36px; border-radius: 999px; background: var(--text); transform: translate(var(--x, 0), -50%); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  .site-header .nav-link[aria-current="true"] { background: transparent; color: var(--bg); }
+  /* A quiet line of text with a green dot, not a solid button. */
+  .site-header .header-status { background: transparent; color: var(--muted); min-height: 40px; padding-inline: 10px; font-size: 0.8rem; font-weight: 500; }
+  .site-header .header-status:hover { color: var(--text); translate: none; box-shadow: none; }
+  .site-header .header-status-dot { width: 7px; height: 7px; }
+  /* One round button, so no tray around it. */
+  .site-header .header-tools { padding: 0; background: none; }
+  .site-header .header-tools .icon-btn[aria-controls="a11y-panel"] { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { .site-header .nav-list::before { transition: none; } }
+:root[data-motion="off"] .site-header .nav-list::before { transition: none; }
