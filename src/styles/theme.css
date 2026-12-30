@@ -1419,8 +1419,3 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
   .intro-dialog video { aspect-ratio: 9 / 16; }
 }
 :root[data-motion="off"] .intro-play { transition: none; }
-
-/* A planned product: grey stamp, faded picture, nothing to click. */
-.service-stamp.is-off { border-color: #55555b; outline-color: #55555b; color: #3f3f45; }
-.service-card.is-inactive .service-thumb { opacity: 0.6; }
-.service-card.is-inactive:hover { transform: none; }

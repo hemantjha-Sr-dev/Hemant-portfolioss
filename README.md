@@ -9,7 +9,7 @@ Portfolio of Hemant Jha, a full stack developer in Delhi, India, built with Reac
 - Single-page portfolio: products, projects, skills, experience, education and contact
 - Case study for each client project, with its own URL at `/projects/:id`
 - Services page at `/services` with the work process and FAQ
-- Product cards that link to the Paylane and Parosa demo apps
+- Product cards that link to the Paylane, Parosa and Clinic Queue demo apps
 - Intro video that loads only when played, with separate phone and wide-screen versions
 - Light and dark themes: light by default on phones, dark on larger screens
 - Accessibility panel: text size, high contrast, reduced motion and read aloud
