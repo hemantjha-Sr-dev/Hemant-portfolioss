@@ -65,15 +65,23 @@ export const SERVICES = [
   },
   {
     id: 'clinic',
-    inactive: true, // planned, not built: the card is stamped and does not open
-    image: '/projects/clinic-planned.svg',
+    image: '/projects/clinic-details.webp',
+    cardImage: '/projects/clinic-details.webp',
+    cardImageAlt: 'Clinic Queue dashboard on a laptop and the sign-in screen on a phone',
     icon: 'users',
     category: 'SaaS · Clinic',
-    badge: 'Not built yet (planned)', // what the chat assistant is told
-    tech: ['Next.js', 'Supabase'],
-    title: 'Clinic Queue & Tokens',
-    description: 'Planned: patients book a token online and reception sees the queue live.',
-    deliverables: ['Token booking', 'Live queue for reception'],
+    tech: ['Next.js', 'PostgreSQL', 'Prisma'],
+    demo: { label: 'View live demo', url: 'https://clinic-queue-red.vercel.app/login' },
+    title: 'Clinic Queue: Tokens & Appointments',
+    description: 'Appointments and walk-in tokens in one place, so patients know their turn and wait less.',
+    deliverables: [
+      'Live token queue for each doctor: call, recall, skip and emergencies',
+      'Appointments: book, confirm, reschedule and check in',
+      'Patient self-service: take a token online and follow it live on a phone',
+      'Waiting room TV screen in English or Hindi',
+      'Dashboard, patient history, doctors, rooms and clinic timings',
+      'Works on phone and desktop, with a one-tap guest demo',
+    ],
     startingFrom: '',
   },
   {
