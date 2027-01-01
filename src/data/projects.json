@@ -118,6 +118,63 @@
       ]
     },
     {
+      "id": "clinic-queue",
+      "brand": "#1f7a70",
+      "summary": "Queue and tokens for clinic staff, with self-service for patients.",
+      "stat": {
+        "value": "Live",
+        "label": "demo you can try"
+      },
+      "name": "Clinic Queue & Tokens",
+      "category": "SaaS · Clinic",
+      "demoUrl": "https://clinic-queue-red.vercel.app/login",
+      "description": "A queue and token app for hospitals and clinics: staff manage the queue and patients use self-service. One web app that also installs as a PWA.",
+      "role": "Full-stack development",
+      "highlights": [
+        "Queue and token management",
+        "Patient self-service: take a token online and follow it live on a phone",
+        "Installs as a PWA"
+      ],
+      "tech": [
+        "Next.js",
+        "Supabase",
+        "shadcn/ui",
+        "PWA"
+      ],
+      "metrics": [
+        {
+          "label": "Status",
+          "value": "Live demo"
+        },
+        {
+          "label": "Core",
+          "value": "Queue · Tokens"
+        }
+      ],
+      "caseStudyUrl": null,
+      "sections": [
+        {
+          "h": "What it does",
+          "p": "Hospital and clinic staff manage the queue and tokens, and patients can help themselves.",
+          "bullets": [
+            "Queue management",
+            "Token management",
+            "Patient self-service: take a token online and follow it live on a phone",
+            "One web app that also installs as a PWA"
+          ]
+        },
+        {
+          "h": "Architecture & engineering approach",
+          "p": "A Next.js web app.",
+          "bullets": [
+            "Supabase as part of the stack",
+            "Interface built with shadcn/ui",
+            "Installable as a PWA"
+          ]
+        }
+      ]
+    },
+    {
       "id": "pvr",
       "brand": "#f7c600",
       "summary": "Ticket booking, payments and subscriptions for one of India's largest cinema chains.",
