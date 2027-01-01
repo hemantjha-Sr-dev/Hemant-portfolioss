@@ -7,7 +7,9 @@
     { "source": "/ig", "destination": "https://www.hemantjhadev.in/?utm_source=instagram&utm_medium=social&utm_campaign=bio", "permanent": false },
     { "source": "/in", "destination": "https://www.hemantjhadev.in/?utm_source=linkedin&utm_medium=social&utm_campaign=bio", "permanent": false },
     { "source": "/x", "destination": "https://www.hemantjhadev.in/?utm_source=x&utm_medium=social&utm_campaign=bio", "permanent": false },
-    { "source": "/gh", "destination": "https://www.hemantjhadev.in/?utm_source=github&utm_medium=social&utm_campaign=bio", "permanent": false }
+    { "source": "/gh", "destination": "https://www.hemantjhadev.in/?utm_source=github&utm_medium=social&utm_campaign=bio", "permanent": false },
+    { "source": "/naukri", "destination": "https://www.hemantjhadev.in/?utm_source=naukri&utm_medium=referral&utm_campaign=profile", "permanent": false },
+    { "source": "/cv", "destination": "https://www.hemantjhadev.in/?utm_source=resume&utm_medium=referral&utm_campaign=cv", "permanent": false }
   ],
   "rewrites": [{ "source": "/projects/:id", "destination": "/index.html" }]
 }
