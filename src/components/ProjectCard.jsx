@@ -10,7 +10,7 @@ function ProjectCardBase({ project, onOpen }) {
     <li className="project-card" style={{ '--logo': project.brand }}>
       <span aria-hidden="true" className="card-shine" />
       <div className="project-card-head">
-        {SHOW_CLIENT_LOGOS && (
+        {SHOW_CLIENT_LOGOS && project.image && (
           <span aria-hidden="true" className="project-card-logo" style={{ background: project.imageBg }}>
             <img src={project.image} alt="" width={project.imageWidth} height={project.imageHeight} loading="lazy" decoding="async" />
           </span>

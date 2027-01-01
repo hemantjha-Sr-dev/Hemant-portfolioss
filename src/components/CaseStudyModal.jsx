@@ -42,7 +42,7 @@ export function CaseStudyModal({ closing, project, onClose }) {
 
         <div className="cs-content">
           <header className="cs-head">
-            {SHOW_CLIENT_LOGOS && (
+            {SHOW_CLIENT_LOGOS && project.image && (
               <span aria-hidden="true" className="cs-logo" style={{ background: project.imageBg }}>
                 <img src={project.image} alt="" width={project.imageWidth} height={project.imageHeight} />
               </span>
