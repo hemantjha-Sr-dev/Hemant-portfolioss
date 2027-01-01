@@ -22,7 +22,8 @@
  * @property {string} id
  * @property {string} name
  * @property {string} category
- * @property {string} image - Path under /uploads, relative to the site root
+ * @property {string} [demoUrl] - Live demo link, shown on the case study
+ * @property {string} [image] - Path under /uploads, relative to the site root
  * @property {string} imageBg - Backing colour so transparent/low-res logos stay legible
  * @property {number} imageWidth - Intrinsic width, used to prevent layout shift
  * @property {number} imageHeight - Intrinsic height, used to prevent layout shift

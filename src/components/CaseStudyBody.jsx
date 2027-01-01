@@ -22,6 +22,16 @@ export function CaseStudyBody({ project }) {
     <div className="cs-body">
       <p className="cs-lead">{project.description}</p>
 
+      {project.demoUrl && (
+        <div className="cs-actions">
+          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ minHeight: 44, paddingInline: 18, fontSize: '0.87rem' }}>
+            View live demo
+            <span className="sr-only"> of {project.name} (opens in a new tab)</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </div>
+      )}
+
       <dl className="cs-metrics">
         {project.metrics.map((m) => (
           <div key={m.label}>

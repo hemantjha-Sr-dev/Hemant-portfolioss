@@ -4,6 +4,120 @@
   "intro": "Published without confidential details.",
   "items": [
     {
+      "id": "paylane",
+      "brand": "#a782fa",
+      "summary": "GST invoicing and payment tracking for small businesses.",
+      "stat": {
+        "value": "Live",
+        "label": "demo you can try"
+      },
+      "name": "Paylane",
+      "category": "SaaS · Finance",
+      "demoUrl": "https://paylane-peach.vercel.app",
+      "description": "A GST invoicing and payment tracking app for small businesses, with client records, CGST, SGST and IGST invoices, and paid, pending and overdue tracking.",
+      "role": "Full-stack development",
+      "highlights": [
+        "Client records",
+        "GST invoices with CGST, SGST or IGST",
+        "Paid, pending and overdue tracking",
+        "Email and Google login"
+      ],
+      "tech": [
+        "Next.js",
+        "React.js",
+        "PostgreSQL",
+        "Prisma",
+        "NextAuth"
+      ],
+      "metrics": [
+        {
+          "label": "Status",
+          "value": "Live demo"
+        },
+        {
+          "label": "Core",
+          "value": "Clients · GST invoices · Payments"
+        }
+      ],
+      "caseStudyUrl": null,
+      "sections": [
+        {
+          "h": "What it does",
+          "p": "Small businesses keep their clients, invoices and payment status in one place.",
+          "bullets": [
+            "Client records",
+            "GST invoices with CGST, SGST or IGST",
+            "Paid, pending and overdue tracking",
+            "Email and Google login"
+          ]
+        },
+        {
+          "h": "Architecture & engineering approach",
+          "p": "A Next.js and React app with a PostgreSQL database.",
+          "bullets": [
+            "PostgreSQL accessed through Prisma",
+            "NextAuth for email and Google login"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parosa",
+      "brand": "#b7512a",
+      "summary": "QR menu and live ordering for restaurants.",
+      "stat": {
+        "value": "Live",
+        "label": "demo you can try"
+      },
+      "name": "Parosa",
+      "category": "SaaS · Restaurant",
+      "demoUrl": "https://real-time-ordering-system.vercel.app",
+      "description": "A restaurant ordering system where customers scan a table QR to see the menu and order, and staff manage live orders and bills.",
+      "role": "Full-stack development",
+      "highlights": [
+        "Table QR menu and ordering",
+        "Live order management for staff",
+        "Bill management"
+      ],
+      "tech": [
+        "Next.js",
+        "React.js",
+        "PostgreSQL",
+        "Prisma",
+        "Supabase"
+      ],
+      "metrics": [
+        {
+          "label": "Status",
+          "value": "Live demo"
+        },
+        {
+          "label": "Core",
+          "value": "QR menu · Live orders · Bills"
+        }
+      ],
+      "caseStudyUrl": null,
+      "sections": [
+        {
+          "h": "What it does",
+          "p": "It covers both sides of a table order, the customer and the staff.",
+          "bullets": [
+            "Customers scan the table QR to see the menu",
+            "Orders are placed from the customer's phone",
+            "Staff manage live orders and bills"
+          ]
+        },
+        {
+          "h": "Architecture & engineering approach",
+          "p": "A Next.js and React app with a PostgreSQL database.",
+          "bullets": [
+            "PostgreSQL accessed through Prisma",
+            "Supabase as part of the stack"
+          ]
+        }
+      ]
+    },
+    {
       "id": "pvr",
       "brand": "#f7c600",
       "summary": "Ticket booking, payments and subscriptions for one of India's largest cinema chains.",
