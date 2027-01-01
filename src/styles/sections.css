@@ -76,3 +76,85 @@
 
 /* Cards waiting to slide in from the side must not widen the page. */
 #main { overflow-x: clip; }
+
+/* Process and questions in the light theme: white and warm sand, in place of the
+   older near-black panels. Dark theme is unchanged. */
+:root[data-theme="light"] .faq-aside { background: var(--sand); color: var(--text); }
+:root[data-theme="light"] .faq-aside .btn { background: var(--surface); color: var(--text); }
+:root[data-theme="light"] .faq-mark { color: #8a7440; opacity: 0.18; }
+:root[data-theme="light"] .faq-item.is-open { background: var(--surface); color: var(--text); }
+:root[data-theme="light"] :is(.faq-item:hover, .faq-item.is-open) { border-color: #cdb98a; }
+:root[data-theme="light"] .faq-item.is-open { box-shadow: 0 14px 34px -20px rgba(138, 116, 64, 0.55); }
+:root[data-theme="light"] .faq-item.is-open button span { background: var(--sand); color: var(--text); }
+:root[data-theme="light"] .faq-answer p { color: var(--muted); }
+
+/* Case study: every block shares one width, corner radius and inner spacing. */
+.cs-metrics { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.cs-metrics div, .cs-role, .cs-outcome { border: 1px solid var(--border); border-radius: 20px; }
+.cs-metrics div { padding: 18px 22px; }
+.cs-metrics dd { color: var(--text); font-size: 1.25rem; }
+.cs-role { background: var(--surface); padding: 20px 22px; gap: 14px; }
+.cs-outcome { background: var(--sand); padding: 20px 22px; }
+.cs-details .faq-item { border-radius: 20px; }
+.cs-details .faq-item:hover { translate: none; }
+.cs-details .faq-item button { min-height: 64px; border-radius: 20px; }
+.cs-details .faq-answer p { max-width: none; font-size: 0.9rem; }
+.cs-details .cs-bullets { padding: 0 22px 20px; opacity: 0; transition: opacity 0.3s ease; }
+.cs-details .is-open .cs-bullets { opacity: 1; }
+.cs-bullets svg { color: var(--text); }
+
+:root[data-motion="off"] .cs-details :is(.faq-item, .faq-item button span, .faq-answer, .faq-answer p, .cs-bullets) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-body > * { animation: none; }
+  .cs-details :is(.faq-item, .faq-item button span, .faq-answer, .faq-answer p, .cs-bullets) { transition: none; }
+}
+
+/* Three parts, one under the other, each with its own entrance. */
+.cs-body { gap: 48px; }
+.cs-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.cs-step { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-family: var(--font-h); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.02em; }
+.cs-step span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sand); font-size: 0.85rem; }
+.cs-step::after { content: ''; flex: 1; height: 1px; background: var(--border-strong); }
+.cs-outcome { margin: 0; font-size: 1rem; }
+.cs-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 22px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+.cs-cta > p { font-family: var(--font-h); font-weight: 600; font-size: 1.25rem; }
+
+@keyframes cs-rise { from { opacity: 0; translate: 0 36px; } }
+@keyframes cs-from-left { from { opacity: 0; translate: -56px 0; } }
+@keyframes cs-from-right { from { opacity: 0; translate: 56px 0; } }
+@keyframes cs-zoom { from { opacity: 0; scale: 0.86; } }
+.cs-block:not(.is-in) :is(.cs-step, .cs-stack > :not(.cs-details), .cs-details > *) { opacity: 0; }
+.cs-block.is-in .cs-step { animation: cs-rise 0.5s ease-out var(--wait, 0s) backwards; }
+.cs-rise.is-in .cs-stack > * { animation: cs-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards; }
+.cs-slide { --wait: 0.4s; }
+.cs-slide.is-in .cs-details > * { animation: cs-from-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wait) + var(--d, 0s)) backwards; }
+.cs-slide.is-in .cs-details > :nth-child(even) { animation-name: cs-from-right; }
+.cs-zoom { --wait: 0.15s; }
+.cs-zoom.is-in .cs-stack > * { animation: cs-zoom 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--wait) + var(--d, 0s)) backwards; }
+.cs-stack > :nth-child(2), .cs-details > :nth-child(2) { --d: 0.1s; }
+.cs-stack > :nth-child(3), .cs-details > :nth-child(3) { --d: 0.2s; }
+.cs-stack > :nth-child(4), .cs-details > :nth-child(4) { --d: 0.3s; }
+.cs-details > :nth-child(n + 5) { --d: 0.4s; }
+:root[data-motion="off"] .cs-block :is(.cs-step, .cs-stack > *, .cs-details > *) { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) { .cs-block :is(.cs-step, .cs-stack > *, .cs-details > *) { opacity: 1 !important; animation: none !important; } }
+
+/* Wide screens: the three parts side by side, arriving left to right. */
+@media (min-width: 1000px) {
+  .case-study-panel .cs-content { max-width: 1180px; }
+  .cs-body { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .cs-body .cs-metrics { grid-template-columns: minmax(0, 1fr); }
+  .cs-body .cs-slide { --wait: 0.35s; }
+  .cs-body .cs-zoom { --wait: 0.75s; }
+  .cs-body .cs-details .faq-item button { padding-left: 18px; }
+  .cs-body .cs-cta { flex-direction: column; align-items: flex-start; }
+}
+
+/* Education: sand icons in place of the black ones, topics as chips, a small lift on hover. */
+#education .timeline-dot { background: var(--sand); color: var(--text); border-radius: 18px; transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+#education .timeline li { transition: translate 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+#education .timeline li:hover { translate: 0 -4px; border-color: #cdb98a; box-shadow: 0 18px 40px -26px rgba(138, 116, 64, 0.6); }
+#education .timeline li:hover .timeline-dot { rotate: -8deg; scale: 1.08; }
+#education .timeline-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+#education .timeline-topics span { padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 0.78rem; color: var(--text); }
+:root[data-motion="off"] #education :is(.timeline li, .timeline-dot) { transition: none; }
+@media (prefers-reduced-motion: reduce) { #education :is(.timeline li, .timeline-dot) { transition: none; } }

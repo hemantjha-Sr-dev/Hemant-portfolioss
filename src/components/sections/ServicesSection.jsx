@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import { PROCESS_STEPS, FAQS } from '../../../shared/services.js';
+import { FAQS } from '../../../shared/services.js';
 import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
 import { ProductShowcase } from '../ProductShowcase.jsx';
+import { ProcessSteps } from '../ProcessSteps.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
 
 /** Products, process strip and FAQ. Used on the home page and /services.
  * @param {{ reducedMotion?: boolean, isPage?: boolean }} props */
 export function ServicesSection({ reducedMotion, isPage = false }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.01 });
-  const [stepsRef, stepsVisible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.3 });
   const [faqRef, faqVisible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.3 });
   const [openFaq, setOpenFaq] = useState(0); // one answer open at a time; -1 = none
   const Heading = isPage ? 'h2' : 'h3'; // the page title is the h1 on /services
@@ -51,23 +51,7 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
             <Heading>How a project runs</Heading>
             <p>Five steps from your first message to a live site. You see and approve the work along the way.</p>
           </div>
-          <ol ref={stepsRef} className={`process-strip${stepsVisible ? ' is-in' : ''}`}>
-            {PROCESS_STEPS.map((step, i) => (
-              <li key={step.title} style={{ '--i': i }}>
-                <span aria-hidden="true" className="process-number">
-                  {i + 1}
-                  {i === PROCESS_STEPS.length - 1 && Array.from({ length: 12 }, (_, n) => <i key={n} className="confetti" style={{ '--n': n }} />)}
-                </span>
-                <strong>{step.title}</strong>
-                <p>{step.text}</p>
-                <p className="process-get">
-                  <Icon name="check" size={14} />
-                  <span className="sr-only">You get: </span>
-                  {step.get}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <ProcessSteps reducedMotion={reducedMotion} />
         </div>
 
         <div ref={faqRef} className={`faq-wrap${faqVisible ? ' is-in' : ''}`}>

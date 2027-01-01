@@ -36,7 +36,7 @@ export function ProjectPage({ projectId }) {
   }
 
   return (
-    <main id="main" style={{ maxWidth: 980, margin: '0 auto', padding: 'clamp(32px,6vw,56px) 20px 96px' }}>
+    <main id="main" style={{ width: '100%', maxWidth: 1180, margin: '0 auto', padding: 'clamp(32px,6vw,56px) 20px 96px' }}>
       <a href="/#projects" className="icon-btn" style={{ width: 'fit-content', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 14px', marginBottom: 28, textDecoration: 'none', color: 'var(--text)', fontFamily: 'var(--font-h)', fontWeight: 600, fontSize: '0.85rem' }}>
         <Icon name="arrow-right" size={14} style={{ transform: 'rotate(180deg)' }} />
         Back to projects
@@ -47,15 +47,19 @@ export function ProjectPage({ projectId }) {
         </p>
         <h1 style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: 'clamp(1.8rem, 5vw, 2.6rem)', letterSpacing: '-0.02em', margin: 0 }}>{project.name}</h1>
       </header>
-      <CaseStudyBody project={project} />
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, borderTop: '1px solid var(--border)', marginTop: 32, paddingTop: 24 }}>
-        <a href="/#projects" className="btn btn-outline" style={{ minHeight: 44, paddingInline: 18, fontSize: '0.87rem' }}>
-          All projects
-        </a>
-        <a href="/#contact" className="btn btn-primary" style={{ minHeight: 44, paddingInline: 18, fontSize: '0.87rem' }}>
-          Discuss this work
-        </a>
-      </div>
+      <CaseStudyBody
+        project={project}
+        actions={
+          <>
+            <a href="/#projects" className="btn btn-outline" style={{ minHeight: 44, paddingInline: 18, fontSize: '0.87rem' }}>
+              All projects
+            </a>
+            <a href="/#contact" className="btn btn-primary" style={{ minHeight: 44, paddingInline: 18, fontSize: '0.87rem' }}>
+              Discuss this work
+            </a>
+          </>
+        }
+      />
     </main>
   );
 }

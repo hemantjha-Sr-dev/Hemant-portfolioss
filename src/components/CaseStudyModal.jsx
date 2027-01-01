@@ -52,15 +52,19 @@ export function CaseStudyModal({ closing, project, onClose }) {
               <p className="project-card-category">{project.category}</p>
             </div>
           </header>
-          <CaseStudyBody project={project} />
-          <div className="cs-actions">
-            <button type="button" onClick={onClose} className="btn btn-outline" style={{ minHeight: 44, paddingInline: 18, fontSize: '0.87rem' }}>
-              Close
-            </button>
-            <a href="#contact" onClick={onClose} className="btn btn-primary" style={{ minHeight: 44, paddingInline: 18, fontSize: '0.87rem' }}>
-              Discuss this work
-            </a>
-          </div>
+          <CaseStudyBody
+            project={project}
+            actions={
+              <>
+                <button type="button" onClick={onClose} className="btn btn-outline" style={{ minHeight: 44, paddingInline: 18, fontSize: '0.87rem' }}>
+                  Close
+                </button>
+                <a href="#contact" onClick={onClose} className="btn btn-primary" style={{ minHeight: 44, paddingInline: 18, fontSize: '0.87rem' }}>
+                  Discuss this work
+                </a>
+              </>
+            }
+          />
         </div>
       </div>
     </div>,

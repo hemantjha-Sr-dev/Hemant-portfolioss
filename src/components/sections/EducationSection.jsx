@@ -23,7 +23,13 @@ export function EducationSection({ reducedMotion }) {
               </span>
               <h3>{item.title}</h3>
               <p className="timeline-note">{item.note}</p>
-              {item.topics && <p className="timeline-topics">{item.topics.join(' · ')}</p>}
+              {item.topics && (
+                <p className="timeline-topics">
+                  {item.topics.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </p>
+              )}
             </li>
           ))}
         </ol>
