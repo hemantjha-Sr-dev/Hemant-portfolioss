@@ -2,6 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/theme.css';
 import App from './App.jsx';
+import { initAnalytics } from './utils/analytics.js';
+
+initAnalytics();
 
 // A refresh starts at the top: drop the #section left in the URL and stop the
 // browser restoring the old scroll position. Shared links like /#contact still

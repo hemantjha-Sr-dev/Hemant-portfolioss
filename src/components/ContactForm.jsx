@@ -3,6 +3,7 @@ import { validateContact, cleanPhone, NAME_MAX, EMAIL_MAX, MESSAGE_MAX } from '.
 import { SERVICE_OPTIONS, BUDGET_OPTIONS } from '../../shared/services.js';
 import { SELECT_SERVICE_EVENT } from '../utils/selectService.js';
 import { mailtoHref } from '../utils/mailto.js';
+import { trackEvent } from '../utils/analytics.js';
 import site from '../data/site.json';
 import { Toast } from './Toast.jsx';
 import { Icon } from './Icon.jsx';
@@ -162,6 +163,7 @@ export function ContactForm() {
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: form });
       const result = await res.json();
       if (!result.success) throw new Error(result.message);
+      trackEvent('generate_lead', { method: 'form' });
       setValues(EMPTY);
       setToast({ type: 'success', message: "Thanks — your message has been sent. I'll reply soon." });
     } catch (err) {
