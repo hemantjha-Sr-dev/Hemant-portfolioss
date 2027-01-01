@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hemant-jha-portfolio.vercel.app/sitemap.xml
+Sitemap: https://www.hemantjhadev.in/sitemap.xml

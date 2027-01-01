@@ -2,7 +2,7 @@
 
 Portfolio of Hemant Jha, a full stack developer in Delhi, India, built with React and Vite.
 
-**Live demo:** https://hemant-jha-portfolio.vercel.app
+**Live demo:** https://www.hemantjhadev.in
 
 ## Features
 

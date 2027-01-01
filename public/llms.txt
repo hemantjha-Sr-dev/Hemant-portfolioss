@@ -4,6 +4,6 @@
 
 ## Pages
 
-- [Home](https://hemant-jha-portfolio.vercel.app/): skills, case studies, services, experience, education and contact.
-- [Services and process](https://hemant-jha-portfolio.vercel.app/services): how a project runs, and answers to common client questions.
-- [Sitemap](https://hemant-jha-portfolio.vercel.app/sitemap.xml): all pages, including the case studies under /projects/.
+- [Home](https://www.hemantjhadev.in/): skills, case studies, services, experience, education and contact.
+- [Services and process](https://www.hemantjhadev.in/services): how a project runs, and answers to common client questions.
+- [Sitemap](https://www.hemantjhadev.in/sitemap.xml): all pages, including the case studies under /projects/.
